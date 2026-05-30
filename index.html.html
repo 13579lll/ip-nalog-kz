@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Калькулятор налогов ИП — Казахстан 2026</title>
+<meta name="description" content="Бесплатный онлайн калькулятор налогов для ИП Казахстана 2026. Упрощённая декларация 4%, патент. ИПН, ОПВ, ОСМС, соцотчисления. Актуальные ставки нового Налогового кодекса.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geologica:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #F5F3EE;
+    --surface: #FFFFFF;
+    --surface2: #F0EDE6;
+    --border: #E2DDD4;
+    --border2: #CCC7BC;
+    --text: #1A1814;
+    --text2: #6B6560;
+    --text3: #A09A92;
+    --accent: #2A5C45;
+    --accent-light: #EAF3EC;
+    --accent-text: #1D4230;
+    --warn: #7A4A00;
+    --warn-bg: #FFF4E0;
+    --danger: #8B2020;
+    --danger-bg: #FFF0F0;
+    --mono: 'JetBrains Mono', monospace;
+    --sans: 'Geologica', sans-serif;
+    --radius: 12px;
+    --radius-sm: 8px;
+  }
+  body { font-family: var(--sans); background: var(--bg); color: var(--text); min-height: 100vh; font-size: 15px; line-height: 1.6; }
+
+  header { background: var(--surface); border-bottom: 1px solid var(--border); padding: 0 2rem; position: sticky; top: 0; z-index: 100; }
+  .header-inner { max-width: 960px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; height: 60px; }
+  .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); }
+  .logo-icon { width: 32px; height: 32px; background: var(--accent); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: white; font-size: 16px; }
+  .logo-text { font-size: 15px; font-weight: 600; }
+  .logo-sub { font-size: 11px; color: var(--text3); font-weight: 400; }
+  .header-badge { font-size: 12px; background: var(--accent-light); color: var(--accent-text); padding: 4px 10px; border-radius: 20px; font-weight: 500; }
+
+  .hero { background: var(--surface); border-bottom: 1px solid var(--border); padding: 3rem 2rem 2.5rem; text-align: center; }
+  .hero-inner { max-width: 600px; margin: 0 auto; }
+  .hero h1 { font-size: clamp(1.6rem, 4vw, 2.4rem); font-weight: 600; line-height: 1.25; margin-bottom: 0.75rem; }
+  .hero h1 span { color: var(--accent); }
+  .hero p { font-size: 15px; color: var(--text2); max-width: 480px; margin: 0 auto 1.5rem; }
+  .hero-tags { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+  .tag { font-size: 12px; padding: 4px 12px; border-radius: 20px; border: 1px solid var(--border); color: var(--text2); background: var(--surface); }
+
+  .new-badge { display: inline-block; font-size: 11px; background: #FFF4E0; color: #7A4A00; border: 1px solid #F0C060; padding: 2px 8px; border-radius: 20px; margin-left: 6px; vertical-align: middle; font-weight: 600; }
+
+  .main { max-width: 960px; margin: 2rem auto; padding: 0 1.5rem; display: grid; grid-template-columns: 1fr 340px; gap: 1.5rem; align-items: start; }
+
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.5rem; }
+  .card-title { font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.07em; color: var(--text3); margin-bottom: 1.25rem; }
+
+  .tabs { display: flex; gap: 6px; margin-bottom: 1.5rem; background: var(--surface2); padding: 4px; border-radius: var(--radius-sm); }
+  .tab { flex: 1; padding: 8px 12px; border: none; border-radius: 6px; font-family: var(--sans); font-size: 13px; font-weight: 500; cursor: pointer; transition: all 0.15s; background: transparent; color: var(--text2); }
+  .tab.active { background: var(--surface); color: var(--text); box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+  .tab-badge { display: inline-block; font-size: 10px; background: var(--accent-light); color: var(--accent-text); padding: 1px 6px; border-radius: 10px; margin-left: 4px; font-weight: 600; }
+
+  .form-section { margin-bottom: 1.5rem; }
+  .form-section-label { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text3); margin-bottom: 10px; }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .field { display: flex; flex-direction: column; gap: 5px; }
+  .field label { font-size: 13px; color: var(--text2); }
+  .field input, .field select { font-family: var(--sans); font-size: 14px; padding: 9px 12px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--bg); color: var(--text); transition: border-color 0.15s; width: 100%; outline: none; }
+  .field input:focus { border-color: var(--accent); }
+  .field input:disabled { opacity: 0.4; }
+  .field-hint { font-size: 11px; color: var(--text3); }
+
+  .divider { border: none; border-top: 1px solid var(--border); margin: 1.5rem 0; }
+
+  .results-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 1.25rem; }
+  .metric { background: var(--surface2); border-radius: var(--radius-sm); padding: 14px; }
+  .metric-label { font-size: 12px; color: var(--text3); margin-bottom: 4px; }
+  .metric-value { font-family: var(--mono); font-size: 18px; font-weight: 500; color: var(--text); }
+  .metric-note { font-size: 11px; color: var(--text3); margin-top: 3px; }
+
+  .breakdown { border: 1px solid var(--border); border-radius: var(--radius-sm); overflow: hidden; margin-bottom: 1.25rem; }
+  .breakdown-row { display: flex; justify-content: space-between; align-items: center; padding: 11px 14px; font-size: 14px; border-bottom: 1px solid var(--border); }
+  .breakdown-row:last-child { border-bottom: none; }
+  .breakdown-row .label { color: var(--text2); }
+  .breakdown-row .amount { font-family: var(--mono); font-size: 13px; font-weight: 500; color: var(--text); }
+  .breakdown-row.total-row { background: var(--surface2); }
+  .breakdown-row.total-row .label { color: var(--text); font-size: 15px; font-weight: 600; }
+  .breakdown-row.total-row .amount { font-size: 16px; color: var(--accent); }
+
+  .info-box { font-size: 13px; color: var(--text2); background: var(--accent-light); border-left: 3px solid var(--accent); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; padding: 12px 14px; line-height: 1.6; }
+  .warn-box { font-size: 13px; color: var(--warn); background: var(--warn-bg); border-left: 3px solid #E8A200; border-radius: 0 var(--radius-sm) var(--radius-sm) 0; padding: 12px 14px; margin-top: 10px; line-height: 1.6; display: none; }
+
+  .sidebar { display: flex; flex-direction: column; gap: 1rem; }
+  .sidebar-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.25rem; }
+  .sidebar-title { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 1rem; }
+  .rate-list { display: flex; flex-direction: column; gap: 8px; }
+  .rate-item { display: flex; justify-content: space-between; align-items: center; font-size: 13px; padding: 8px 10px; border-radius: var(--radius-sm); background: var(--surface2); }
+  .rate-item .name { color: var(--text2); }
+  .rate-item .pct { font-family: var(--mono); font-weight: 500; color: var(--text); }
+  .rate-item .changed { font-size: 10px; background: #FFF4E0; color: #7A4A00; padding: 1px 5px; border-radius: 4px; margin-left: 4px; }
+
+  .limit-item { font-size: 13px; padding: 8px 10px; border-radius: var(--radius-sm); background: var(--surface2); margin-bottom: 6px; }
+  .limit-item .limit-name { color: var(--text2); margin-bottom: 2px; }
+  .limit-item .limit-val { font-family: var(--mono); font-weight: 500; color: var(--text); }
+
+  .faq-item { margin-bottom: 1rem; }
+  .faq-q { font-size: 13px; font-weight: 500; color: var(--text); margin-bottom: 4px; }
+  .faq-a { font-size: 13px; color: var(--text2); line-height: 1.6; }
+
+  .base-note { font-size: 12px; color: var(--text3); background: var(--surface2); border-radius: var(--radius-sm); padding: 10px 12px; margin-top: 10px; line-height: 1.6; }
+
+  footer { margin-top: 3rem; padding: 2rem; text-align: center; border-top: 1px solid var(--border); font-size: 13px; color: var(--text3); }
+
+  @media (max-width: 720px) {
+    .main { grid-template-columns: 1fr; }
+    .hero { padding: 2rem 1.25rem 1.5rem; }
+    header { padding: 0 1.25rem; }
+    .header-badge { display: none; }
+    .form-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 420px) {
+    .results-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a href="#" class="logo">
+      <div class="logo-icon">₸</div>
+      <div>
+        <div class="logo-text">НалогИП.kz</div>
+        <div class="logo-sub">Калькулятор для предпринимателей</div>
+      </div>
+    </a>
+    <span class="header-badge">Новый НК 2026 · Актуальные ставки</span>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <h1>Рассчитайте налоги <span>ИП Казахстана</span><br>за минуту</h1>
+    <p>Актуальные ставки нового Налогового кодекса 2026 года. Введите доход и получите точную сумму к уплате.</p>
+    <div class="hero-tags">
+      <span class="tag">Упрощёнка 4% <span class="new-badge">2026</span></span>
+      <span class="tag">Патент 1%</span>
+      <span class="tag">ОПВ · ОСМС · Соцотчисления</span>
+      <span class="tag">Налоги за сотрудников</span>
+    </div>
+  </div>
+</section>
+
+<main class="main">
+  <div>
+    <div class="card">
+      <div class="tabs">
+        <button class="tab active" id="tab-upd" onclick="setMode('upd')">
+          Упрощёнка <span class="tab-badge">4%</span>
+        </button>
+        <button class="tab" id="tab-patent" onclick="setMode('patent')">
+          Патент <span class="tab-badge">1%</span>
+        </button>
+      </div>
+
+      <div class="form-section">
+        <div class="form-section-label">Доход</div>
+        <div class="form-grid">
+          <div class="field">
+            <label>Доход за полугодие (₸)</label>
+            <input type="number" id="income" value="3000000" min="0" step="100000" oninput="calc()" />
+          </div>
+          <div class="field">
+            <label>База для ОПВ и СО в месяц (₸)</label>
+            <input type="number" id="base" value="85000" min="85000" step="5000" oninput="calc()" />
+            <span class="field-hint">Минимум — 1 МЗП (85 000 ₸), максимум — 7 МЗП (595 000 ₸)</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <div class="form-section-label">Сотрудники (если есть)</div>
+        <div class="form-grid">
+          <div class="field">
+            <label>Кол-во сотрудников</label>
+            <input type="number" id="workers" value="0" min="0" oninput="calc()" />
+          </div>
+          <div class="field">
+            <label>Зарплатный фонд в месяц (₸)</label>
+            <input type="number" id="salaryFund" value="0" min="0" step="50000" oninput="calc()" />
+            <span class="field-hint">Сумма всех зарплат до вычетов</span>
+          </div>
+        </div>
+      </div>
+
+      <hr class="divider">
+
+      <div class="card-title">Результат расчёта</div>
+
+      <div class="results-grid">
+        <div class="metric">
+          <div class="metric-label" id="r-ipn-label">ИПН (упрощёнка)</div>
+          <div class="metric-value" id="r-ipn">—</div>
+          <div class="metric-note" id="r-ipn-note">4% от дохода</div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">ОПВ (пенсионные)</div>
+          <div class="metric-value" id="r-opv">—</div>
+          <div class="metric-note">10% от базы × 6 мес</div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">Соцотчисления (СО)</div>
+          <div class="metric-value" id="r-so">—</div>
+          <div class="metric-note">5% от базы × 6 мес</div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">ОСМС (медстрахование)</div>
+          <div class="metric-value" id="r-osms">—</div>
+          <div class="metric-note">5 950 ₸ × 6 мес</div>
+        </div>
+      </div>
+
+      <div class="breakdown">
+        <div class="breakdown-row">
+          <span class="label" id="b-ipn-label">ИПН (4% от дохода)</span>
+          <span class="amount" id="b-ipn">—</span>
+        </div>
+        <div class="breakdown-row">
+          <span class="label">ОПВ за себя (10%)</span>
+          <span class="amount" id="b-opv">—</span>
+        </div>
+        <div class="breakdown-row">
+          <span class="label">Соцотчисления за себя (5%)</span>
+          <span class="amount" id="b-so">—</span>
+        </div>
+        <div class="breakdown-row">
+          <span class="label">ОСМС за себя (5 950 ₸/мес)</span>
+          <span class="amount" id="b-osms">—</span>
+        </div>
+        <div class="breakdown-row" id="b-emp-row" style="display:none">
+          <span class="label">Налоги за сотрудников</span>
+          <span class="amount" id="b-emp">—</span>
+        </div>
+        <div class="breakdown-row total-row">
+          <span class="label">Итого к уплате</span>
+          <span class="amount" id="b-total">—</span>
+        </div>
+      </div>
+
+      <div class="info-box" id="info-main"></div>
+      <div class="warn-box" id="warn-box"></div>
+
+      <div class="base-note">
+        💡 <strong>База для ОПВ и СО</strong> — вы устанавливаете сами от 1 МЗП до 7 МЗП в месяц. Чем выше база — больше пенсионных накоплений, но и больше взносов. По умолчанию выбран минимум (1 МЗП = 85 000 ₸).
+      </div>
+    </div>
+  </div>
+
+  <div class="sidebar">
+    <div class="sidebar-card">
+      <div class="sidebar-title">Ставки налогов 2026</div>
+      <div class="rate-list">
+        <div class="rate-item">
+          <span class="name">ИПН упрощёнка</span>
+          <span class="pct">4% <span class="changed">↑ с 3%</span></span>
+        </div>
+        <div class="rate-item">
+          <span class="name">Патент</span>
+          <span class="pct">1%</span>
+        </div>
+        <div class="rate-item">
+          <span class="name">ОПВ</span>
+          <span class="pct">10%</span>
+        </div>
+        <div class="rate-item">
+          <span class="name">Соцотчисления</span>
+          <span class="pct">5%</span>
+        </div>
+        <div class="rate-item">
+          <span class="name">ОСМС за себя</span>
+          <span class="pct">5 950 ₸/мес</span>
+        </div>
+        <div class="rate-item">
+          <span class="name">Соцналог</span>
+          <span class="pct" style="color: var(--accent)">Отменён ✓</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="sidebar-card">
+      <div class="sidebar-title">Лимиты и показатели 2026</div>
+      <div class="limit-item">
+        <div class="limit-name">Лимит дохода (упрощёнка)</div>
+        <div class="limit-val">600 000 МРП / год</div>
+      </div>
+      <div class="limit-item">
+        <div class="limit-name">Лимит дохода (патент)</div>
+        <div class="limit-val">3 528 МРП / год</div>
+      </div>
+      <div class="limit-item">
+        <div class="limit-name">МЗП 2026</div>
+        <div class="limit-val">85 000 ₸</div>
+      </div>
+      <div class="limit-item">
+        <div class="limit-name">МРП 2026</div>
+        <div class="limit-val">4 325 ₸ <span class="changed" style="font-size:11px;color:#7A4A00;">↑ с 3 692</span></div>
+      </div>
+    </div>
+
+    <div class="sidebar-card">
+      <div class="sidebar-title">Что изменилось в 2026</div>
+      <div class="faq-item">
+        <div class="faq-q">Соцналог отменён</div>
+        <div class="faq-a">ИП на упрощёнке больше не платят социальный налог — это снижает нагрузку.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">ИПН вырос до 4%</div>
+        <div class="faq-a">Базовая ставка 4%, но акимат вашего региона может снизить до 2% или поднять до 6%.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Лимит дохода вырос</div>
+        <div class="faq-a">Теперь 600 000 МРП в год (~2,6 млрд ₸). Практически нет ограничений для малого бизнеса.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Когда платить?</div>
+        <div class="faq-a">ИПН — раз в полугодие (форма 910.00). ОПВ, СО, ОСМС — ежемесячно.</div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <p>Расчёт носит информационный характер. Ставки по новому Налоговому кодексу РК, действующему с 1 января 2026 года.</p>
+  <p style="margin-top:6px;">МЗП 85 000 ₸ · МРП 4 325 ₸ · ОСМС 5 950 ₸/мес · Базовая ставка ИПН 4%</p>
+</footer>
+
+<script>
+const MZP = 85000;
+const MRP = 4325;
+const OSMS_MONTH = 5950; // 5% от 1.4 МЗП
+let mode = 'upd';
+
+function setMode(m) {
+  mode = m;
+  document.getElementById('tab-upd').className = 'tab' + (m==='upd'?' active':'');
+  document.getElementById('tab-patent').className = 'tab' + (m==='patent'?' active':'');
+  document.getElementById('r-ipn-label').textContent = m==='upd' ? 'ИПН (упрощёнка)' : 'Патент';
+  document.getElementById('b-ipn-label').textContent = m==='upd' ? 'ИПН (4% от дохода)' : 'Патент (1% от дохода)';
+  document.getElementById('r-ipn-note').textContent = m==='upd' ? '4% от дохода' : '1% от дохода';
+  calc();
+}
+
+function fmt(n) {
+  return Math.round(n).toLocaleString('ru-KZ') + ' ₸';
+}
+
+function clamp(val, min, max) {
+  return Math.min(Math.max(val, min), max);
+}
+
+function calc() {
+  const income = parseFloat(document.getElementById('income').value) || 0;
+  const baseMonth = clamp(parseFloat(document.getElementById('base').value) || MZP, MZP, 7 * MZP);
+  const workers = parseInt(document.getElementById('workers').value) || 0;
+  const salaryFund = parseFloat(document.getElementById('salaryFund').value) || 0;
+
+  let ipnTax = 0;
+  let warnMsg = '';
+
+  if (mode === 'upd') {
+    ipnTax = income * 0.04;
+    const limitYear = 600000 * MRP;
+    if (income * 2 > limitYear) {
+      warnMsg = '⚠ Годовой доход превышает лимит упрощёнки (600 000 МРП = ' + fmt(limitYear) + '). Необходимо сменить режим.';
+    }
+  } else {
+    const limitYear = 3528 * MRP;
+    if (income * 2 > limitYear) {
+      ipnTax = 0;
+      warnMsg = '⚠ Годовой доход превышает лимит патента (' + fmt(limitYear) + '). Переходите на упрощёнку.';
+    } else {
+      ipnTax = income * 0.01;
+    }
+  }
+
+  // ОПВ: 10% от базы × 6 месяцев
+  const opv = baseMonth * 0.10 * 6;
+  // Соцотчисления: 5% от базы × 6 месяцев
+  const so = baseMonth * 0.05 * 6;
+  // ОСМС: фиксированно 5 950 ₸ × 6 месяцев
+  const osms = OSMS_MONTH * 6;
+
+  // Налоги за сотрудников (за полугодие)
+  let empTax = 0;
+  if (workers > 0 && salaryFund > 0) {
+    const f6 = salaryFund * 6;
+    const ipnEmp = f6 * 0.10;       // ИПН работника 10%
+    const opvEmp = f6 * 0.10;       // ОПВ работника 10%
+    const opvrEmp = f6 * 0.035;     // ОПВР работодателя 3.5%
+    const soEmp = f6 * 0.05;        // СО работодателя 5%
+    const osmsEmp = f6 * 0.03;      // ОСМС работодателя 3%
+    const vosmsEmp = f6 * 0.02;     // ВОСМС работника 2%
+    empTax = ipnEmp + opvEmp + opvrEmp + soEmp + osmsEmp + vosmsEmp;
+  }
+
+  const total = ipnTax + opv + so + osms + empTax;
+  const pct = income > 0 ? ((total / income) * 100).toFixed(1) : '0.0';
+
+  document.getElementById('r-ipn').textContent = fmt(ipnTax);
+  document.getElementById('r-opv').textContent = fmt(opv);
+  document.getElementById('r-so').textContent = fmt(so);
+  document.getElementById('r-osms').textContent = fmt(osms);
+
+  document.getElementById('b-ipn').textContent = fmt(ipnTax);
+  document.getElementById('b-opv').textContent = fmt(opv);
+  document.getElementById('b-so').textContent = fmt(so);
+  document.getElementById('b-osms').textContent = fmt(osms);
+  document.getElementById('b-total').textContent = fmt(total);
+
+  const empRow = document.getElementById('b-emp-row');
+  if (workers > 0 && salaryFund > 0) {
+    empRow.style.display = 'flex';
+    document.getElementById('b-emp').textContent = fmt(empTax);
+  } else {
+    empRow.style.display = 'none';
+  }
+
+  document.getElementById('info-main').textContent =
+    'Налоговая нагрузка: ' + pct + '% от дохода. ' +
+    (mode === 'upd'
+      ? 'Форма 910.00 подаётся раз в полугодие. ОПВ, СО и ОСМС уплачиваются ежемесячно.'
+      : 'Патент оформляется до начала деятельности. ОПВ, СО и ОСМС уплачиваются ежемесячно.');
+
+  const warnEl = document.getElementById('warn-box');
+  if (warnMsg) {
+    warnEl.textContent = warnMsg;
+    warnEl.style.display = 'block';
+  } else {
+    warnEl.style.display = 'none';
+  }
+}
+
+calc();
+</script>
+</body>
+</html>
